@@ -49,7 +49,7 @@ button{font:inherit;color:inherit}
 #tip{position:absolute;z-index:6;left:0;top:0;pointer-events:none;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:600;white-space:nowrap;opacity:0;transform:translate(-50%,-140%);transition:opacity .15s}
 #tip span{display:block;font-weight:500;color:var(--mute);font-size:12px}
 #hintTxt{position:absolute;right:max(4vw,16px);bottom:86px;z-index:5;font-size:13px;color:var(--mute);pointer-events:none}
-@media(max-width:700px){.brand p{display:none}#hintTxt{display:none}.top-r{top:68px;right:auto;left:16px}.top-r .glass{padding:8px 14px;font-size:13px;min-height:40px}#dock{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);scroll-snap-type:x proximity}#dock button{scroll-snap-align:start}}
+@media(max-width:700px){.brand p{display:none}#hintTxt{display:none}.brand h1{font-size:34px;font-stretch:105%;white-space:nowrap}.top-r{top:68px;right:auto;left:16px}.top-r .glass{padding:8px 14px;font-size:13px;min-height:40px}#dock{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);scroll-snap-type:x proximity}#dock button{scroll-snap-align:start}}
 [hidden]{display:none!important}
 </style>
 <section id="stage" aria-label="Interactive 3D pit garage">
@@ -300,10 +300,11 @@ const small=innerWidth<700;
 R.setPixelRatio(Math.min(devicePixelRatio,small?1.5:1.75));
 R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.physicallyCorrectLights=false;
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x040b09);
+const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(40,1,.1,80);
 if(THREE.RoomEnvironment){const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture;pm.dispose()}
 const L=h=>new THREE.Color(h).convertSRGBToLinear();
+scene.background=L(0x0a1a14);
 const M=(c,m=.1,r=.6,o={})=>{if(o.emissive!==undefined)o.emissive=L(o.emissive);return new THREE.MeshStandardMaterial(Object.assign({color:L(c),metalness:m,roughness:r,envMapIntensity:.55},o))};
 const P={coral:0xe8502f,lime:0xd9f99d,cream:0xf3f1ea,sage:0x2c5a4c,deep:0x0b2019,graphite:0x1c2120,walnut:0x5b3b27,brass:0xc9a14a};
 const BM=(c,o={})=>new THREE.MeshBasicMaterial(Object.assign({color:L(c)},o));
@@ -316,7 +317,7 @@ const glow=[];// emissive mats to dim with lights
 
 /* ---- room shell (diorama) ---- */
 const FX=5.5,FZ=4,WH=4.2;
-{const fl=ctex(1024,768,(x,w,h)=>{x.fillStyle='#22282a';x.fillRect(0,0,w,h);for(let i=0;i<9000;i++){x.fillStyle=`rgba(${Math.random()<.5?255:0},${Math.random()<.5?255:0},${Math.random()<.5?255:0},${Math.random()*.035})`;x.fillRect(Math.random()*w,Math.random()*h,2,2)}x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=2;for(let i=1;i<8;i++){x.beginPath();x.moveTo(i*w/8,0);x.lineTo(i*w/8,h);x.stroke()}for(let j=1;j<6;j++){x.beginPath();x.moveTo(0,j*h/6);x.lineTo(w,j*h/6);x.stroke()}});
+{const fl=ctex(1024,768,(x,w,h)=>{x.fillStyle='#2a2a27';x.fillRect(0,0,w,h);for(let i=0;i<9000;i++){x.fillStyle=`rgba(${Math.random()<.5?255:0},${Math.random()<.5?255:0},${Math.random()<.5?255:0},${Math.random()*.035})`;x.fillRect(Math.random()*w,Math.random()*h,2,2)}x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=2;for(let i=1;i<8;i++){x.beginPath();x.moveTo(i*w/8,0);x.lineTo(i*w/8,h);x.stroke()}for(let j=1;j<6;j++){x.beginPath();x.moveTo(0,j*h/6);x.lineTo(w,j*h/6);x.stroke()}});
  const floor=mesh(new THREE.BoxGeometry(FX*2,.3,FZ*2),[M(0x1a1f1e,.1,.8),M(0x1a1f1e,.1,.8),new THREE.MeshStandardMaterial({map:fl.t,metalness:.15,roughness:.32,envMapIntensity:.8}),M(0x1a1f1e),M(0x1a1f1e),M(0x1a1f1e)],[0,-.15,0]);floor.castShadow=false;
  const trim=BM(P.coral);glow.push(trim);mesh(new THREE.BoxGeometry(FX*2+.02,.025,.02),trim,[0,-.02,FZ+.005],[0,0,0],scene,false);mesh(new THREE.BoxGeometry(.02,.025,FZ*2),trim,[FX+.005,-.02,0],[0,0,0],scene,false);
  const wall=M(0x123329,.05,.9);
@@ -546,7 +547,7 @@ let posterMat;
 }
 // load generated poster if present
 const ASSETS={poster:true,audio:false};
-if(ASSETS.poster)new THREE.TextureLoader().load('poster.jpg',t=>{t.encoding=THREE.sRGBEncoding;posterMat.map=t;posterMat.emissiveMap=t;posterMat.needsUpdate=true},undefined,()=>{});
+if(ASSETS.poster)new THREE.TextureLoader().load('poster.jpg',t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=8;posterMat.map=t;posterMat.emissiveMap=t;posterMat.needsUpdate=true},undefined,()=>{});
 
 /* ---- neon sign (Contact): cream tube, lime halo, on a dark acrylic plate ---- */
 const neon=tag(grp([.95,3.05,-FZ+.04]),'contact');let neonMat;
