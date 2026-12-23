@@ -98,6 +98,7 @@ button:disabled{opacity:.45;cursor:default}
 #bar{height:4px;background:var(--shut-track);border-radius:4px;margin-top:12px;overflow:hidden}
 #bar i{display:block;height:100%;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 </style>
+<noscript><style>#shutter{display:none}#stage{height:auto;min-height:0;padding:96px max(16px,4vw) 48px}#stage .top-r,#stage #dock,#stage #hintTxt,#gl{display:none}.brand{position:static}</style><p class="lede" style="margin:0 max(16px,4vw) 48px">The 3D garage needs JavaScript. Reach me at <a href="mailto:aayushjhawarforever@gmail.com">aayushjhawarforever@gmail.com</a>, on <a href="https://www.linkedin.com/in/aayushjhawar05">LinkedIn</a> or on <a href="https://github.com/Aayush-Jhawar">GitHub</a>.</p></noscript>
 <div id="shutter" aria-hidden="true"><div class="plate"><b>Pit box 05</b><span id="loadTxt">Warming up the garage</span><div id="bar"><i></i></div></div></div>
 
 <style>
@@ -111,7 +112,7 @@ button:disabled{opacity:.45;cursor:default}
 .lede{font-size:18px;line-height:1.55;margin:20px 0;max-width:62ch;color:var(--ink)}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:8px 0 20px}
 .kpis div{border-top:1px solid var(--line);padding:12px 0 16px}
-.kpis b{display:block;font:900 clamp(30px,3vw,40px)/1 var(--display);font-stretch:118%;margin-bottom:8px}
+.kpis b{display:block;font-variant-numeric:tabular-nums;font:900 clamp(30px,3vw,40px)/1 var(--display);font-stretch:118%;margin-bottom:8px}
 .kpis .hot b{color:var(--acc)}
 .kpis span{display:block;font-size:14px;line-height:1.4;color:var(--mute)}
 .list{margin:12px 0;padding-left:20px;max-width:68ch}
@@ -184,7 +185,7 @@ footer div{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;justify-co
 footer a{color:var(--soft);text-underline-offset:4px}
 footer .credits{max-width:1200px;margin:12px auto 0;font-size:13px;line-height:1.5}
 </style>
-<div id="page">
+<div id="page" role="main">
   <div class="band intro"><div class="wrap"><h2 class="big">The work, chapter by chapter</h2></div></div>
   <nav class="jump" aria-label="Chapters on this page"><div id="jump"></div></nav>
   <div id="pageBody"></div>
@@ -218,42 +219,42 @@ const bars=a=>`<div class="bars">${a.map(b=>`<div><label><span>${b[0]}</span><b>
 const CH=[
  {id:'car',dock:'Motorsports',tip:'IITK Motorsports',tsub:'The FSEV',title:'IITK Motorsports',sub:'Formula Student Electric · May 2024–Dec 2025',
   body:`<p class="lede">Two seasons on IIT Kanpur's electric Formula Student car: first wiring its low-voltage electronics and building its battery container, then leading integration for the next car.</p>`+
-  kp([['6','awards at Formula Imperial 2024',1],['9th','overall at Formula Bharat 2025'],['3rd','SUPRA SAE India 2025, business plan'],['60+','member team I led as Integration Head']])+
+  kp([['1st','overall (EV) at Formula Imperial 2024, plus 4 awards',1],['9th','overall at Formula Bharat 2025'],['3rd','SUPRA SAE India 2025, business plan'],['60+','member team I led as Integration Head']])+
   `<h3 class="mini">Formula Imperial 2024</h3><div class="pills"><span>Overall winners, EV category</span><span>Best Business Plan</span><span>Best Engineering Design</span><span>Best Innovation</span><span>People's Choice Award</span><span>Runner-up, Cost &amp; Manufacturing</span></div>`+
   `<h3 class="mini">The journey</h3>`+tl([
    ['May 2024 · Joined the FSEV build','Formula Bharat 2025 car, a ₹37 lakh build. I took the low-voltage electronics.'],
    ['2024 · Electronics','Validated the safety-critical PCBs (RTD, TSAL, shutdown circuit) in Altium and Micro-Cap, and wrote a CAN protocol on STM32 to log and display live BMS data for battery health and range.'],
    ['2024 · Manufacturing','Checked ergonomics on a PVC prototype chassis, led the assembly of the accumulator container (TSAC) and firewall, wired the BMS, and harnessed the shutdown circuit, APPS, brake switch and motor controller for dynamic tests.'],
    ['Jul–Sep 2024 · Throttle X','CEO of our business plan for a VR racing simulator venture: market sizing, a unit-economics model across 10+ vendors that cut projected costs 12%, and the funding ask. It placed 3rd at SUPRA SAE India 2025.'],
-   ['2025 · Formula Bharat','The car finished 9th overall.'],
-   ['Mar–Dec 2025 · Integration Head','Led 60+ members on the third FSEV: recruited 44 from 250+ applicants, ran Gantt-based plans across 6 subsystems, introduced design for manufacturing, and supervised the FMEA, SES, CRM and ESF documents and static events for SUPRA 2025.'],
+   ['2025 · Formula Bharat','The car finished 9th overall, and we placed 1st of 40+ teams in the FB2026 rulebook quiz.'],
+   ['Mar–Dec 2025 · Integration Head','Led 60+ members on the third FSEV: recruited 44 from 250+ applicants, ran Gantt-based plans across 6 subsystems, introduced design for manufacturing, and supervised the FMEA, SES, CRM and ESF documents and static events for SUPRA 2025; the team reached the Cost &amp; Manufacturing final. I also mentored 7 juniors and gave the FSEV intro lecture to 450+ students.'],
    ['Integration Head initiative · BatchProof','An aluminium sheet order failed our 3-point bend test and the replacement took a week. I built BatchProof, a buying checklist for whoever orders the team\'s raw material: write the full spec, send every seller the same message, compare quotes on more than price, check the delivery against tolerance, and keep a record of which sellers passed and failed. Tested on 28 scenarios in headless Chrome.']])+
   lk([['Throttle X','ThrottleX'],['BatchProof live','https://aayush-jhawar.github.io/batchproof/'],['BatchProof code',GH+'batchproof']]),
   cam:[[3.6,1.8,3.8],[0,.45,0]]},
  {id:'ff',dock:'Futures First',tip:'Futures First',tsub:'Pit-wall monitors',title:'Futures First',sub:'Financial Quant Intern · Energy Markets · Hertshten Group · May–Jul 2026 · PPO',
-  body:`<p class="lede">On the energy desk I built the signals, the tests and the screen traders read them on. The dashboard was rated the best among the interns, and I left with a pre-placement offer.</p>`+
+  body:`<p class="lede">On the energy desk I built the signals, the tests and the screen traders read them on. The live dashboard was one of the firm's first steps toward automated trading, and the desk still uses it for market analysis. I left with a pre-placement offer.</p>`+
   kp([['87.2%','of 653 paper trades won, +15,427 net ticks',1],['100,000','Monte Carlo paths per scenario'],['+$2.66','probability-weighted Brent spread EV'],['1.56','Sharpe for gasoil around EIA releases']])+
   `<canvas class="viz" data-viz="fan"></canvas><p class="vizlbl">How the scenario framework thinks: many simulated price paths, weighted into one expected value. Animation is illustrative, not desk data.</p>`+
   ul(['<b>Signal:</b> a 12-factor regime-adaptive composite (trend, volatility, mean reversion, momentum, macro) scored from −100 to +100, reweighted by a 5-state regime engine built on M1–M6 roll yield.','<b>Testing:</b> a zero-lookahead paper-trading engine on 15-minute bars for WTI/Brent spreads, flies and double-flies.','<b>Research:</b> a 20-year EIA inventory event study (279 weekly releases) found a tradeable edge in gasoil but not WTI; CFTC positioning work showed curve backwardation as the durable 4-week signal; cointegration tests separated true spread pairs from merely correlated ones.','<b>News-to-Probability:</b> a Strait of Hormuz closure framework with 4 scenarios calibrated to 7 historical supply shocks, mapped onto an 18-node infrastructure exposure matrix.','<b>The dashboard:</b> 8 live price feeds, the 12-month forward curve and crack spreads on one screen. A failed feed shows a dash, never a stale price.'])+
   lk([['Open the dashboard','https://huggingface.co/spaces/YourGrimReaper/Oil-Market-Dashboard'],['Code',GH+'Oil_Market_Dashboard']]),
   cam:[[-1.5,2.1,1.9],[-4.3,1.5,-2.3]]},
  {id:'scan',dock:'ScaNxt',tip:'ScaNxt',tsub:'Sensor rig and 3D printer',title:'ScaNxt Scientific Technologies',sub:'R&D Intern · Precision agriculture · Dec 2025–Mar 2026',
-  body:`<p class="lede">Listening to mango trees: vibration signatures that give away insect cavities inside the plant, without cutting it open. Alongside the sensing work, I redesigned the company\'s insect trap from scratch, a product a global coffee chain went on to buy, and ran the 3D printing for product and UAV parts.</p>`+
+  body:`<p class="lede">Listening to mango trees. I ideated, designed and built a first-of-its-kind vibration sensor that catches wood borers early enough to save the tree, without cutting it open. Alongside it, I redesigned the company\'s insect trap from scratch, which a global coffee chain bought for its fields, and ran the 3D printing for product and UAV parts.</p>`+
   `<figure class="hl"><iframe src="hairline-orchard.html?theme=dark" title="Line drawing of five mango saplings with sensor collars. Point at one to sweep its trunk." loading="lazy"></iframe><figcaption>Point at a sapling and its sensor collar sweeps up the trunk. One of them hides a cavity. Illustrative.</figcaption></figure>`+
   `<canvas class="viz" data-viz="wave"></canvas><p class="vizlbl">A sweep from 200 to 3000 Hz, the excitation range the rig used. Animation is illustrative.</p>`+
-  ul(['Built a vibroacoustic defect-detection system with piezoelectric sensors, reading RMS vibration signatures across 200–3000 Hz sweeps to find resonance anomalies and insect cavities in mango plants.','Redesigned ScaNxt\'s insect-trap product from scratch: 3D-printed the prototypes, changed the motor and reworked the control logic. The product was sold to a global coffee chain.','Investigated NIR spectroscopy for residue screening and identified the spectral preprocessing it needs for reliable predictions.','Integrated RS485-Modbus sensors with LoRa telemetry for long-range soil-quality monitoring, feeding recommendations to improve yield.','3D-printed product parts and UAV parts in PLA, ABS, TPU and foaming PLA, choosing the material for each part.'])+
+  ul(['Ideated, designed and built a vibroacoustic sensor: piezoelectric pickups read RMS vibration signatures across 200–3000 Hz sweeps to find the cavities wood borers leave inside mango trees, early enough to save the tree.','Redesigned ScaNxt\'s insect-trap product from scratch: 3D-printed the prototypes, changed the motor and reworked the control logic. A global coffee chain bought it for its fields.','Investigated NIR spectroscopy for residue screening and identified the spectral preprocessing it needs for reliable predictions.','Linked industrial RS485-Modbus soil sensors (moisture, salinity, pH) to LoRa telemetry for long-range remote soil monitoring.','3D-printed product parts and UAV parts in PLA, ABS, TPU and foaming PLA, choosing the material for each part.'])+
   `<h3 class="mini">Printed in</h3><div class="pills"><span>PLA</span><span>ABS</span><span>TPU</span><span>Foaming PLA</span></div>`,
   cam:[[2.5,2.75,.7],[4.3,1.1,-2.6]]},
  {id:'jlr',dock:'Tata Motors JLR',tip:'Tata Motors JLR',tsub:'KPI board',title:'Tata Motors JLR',sub:'Engineering Intern · JLR Pune assembly plant · May–Jul 2025',
   body:`<p class="lede">On the passenger-car assembly line I turned paper reports into a live KPI board, and paperwork into standard work.</p>`+
   `<div class="tiles"><div>Safety</div><div>Quality</div><div>Delivery</div><div>Cost</div><div>Morale</div><div>Environment</div></div>`+
-  bars([['Faster response to quality calls','50%',50],['Compliance gaps resolved','45%',45],['Better space utilisation (proposed layout)','35%',35]])+
-  ul(['Built the logic for the eSDT dashboard tracking the line\'s manufacturing KPIs, improving defect traceability and replacing manual reports with automated feedback loops.','Audited work element sheets, found procedural gaps and standardised documentation, cutting faults per vehicle.','Delivered 20+ insights and a layout redesign from space analysis and line balancing, making room to build new variants in parallel.']),
+  bars([['Faster response to quality calls','50%',50],['Fewer faults per vehicle','40%',40],['Documentation gaps closed','45%',45],['Better space use, projected (L663 on the same line)','35%',35]])+
+  ul(['Owned the eSDT digitisation end to end: a live dashboard on 7 plant KPIs that cut quality-call response time by 50%.','Drove floor adoption in a one-floor pilot of the plant\'s digital transformation, replacing untracked paper records with real-time quality visibility and saving 250+ pages a month. It is set for plant-wide rollout and supports Tata\'s green initiative.','Cut faults per vehicle by 40% and closed 45% of documentation gaps by auditing work instructions against the live line.','Projected 35% better space use through line balancing, so the Land Rover Defender (L663) can be built on the same line.']),
   cam:[[2.8,2.05,-2.2],[2.8,2.0,-5.9]]},
- {id:'lead',dock:'Leadership',tip:'Trophy shelf',tsub:'Leadership & awards',title:'General Secretary, SnT Council',sub:'Science & Technology Council, IIT Kanpur · May–Nov 2026',
-  body:`<p class="lede">I was elected to run the institute's science and technology council: 19 clubs, teams and societies, Techkriti, and the Inter IIT contingent, which finished 1st out of 23 IITs at Tech Meet 15.0.</p>`+
-  kp([['1st','out of 23 IITs at Inter IIT Tech Meet 15.0; I led IIT Kanpur\'s contingent',1],['₹10 Cr','grant secured for Makerspace Phase 2'],['19','clubs, teams and societies'],['₹21.6L','council budget'],['4,000+','students at Takneek \'26, 40+ problems'],['800+','students in 49 summer projects']])+
-  ul(['Raised over ₹6L for clubs and teams to compete nationally and internationally.','Created the Forum for Biomedical Innovation to bring engineering into medical device work.'])+
+ {id:'lead',dock:'Leadership',tip:'Trophy shelf',tsub:'Leadership & awards',title:'(Officiating) General Secretary, SnT Council',sub:'Science & Technology Council, IIT Kanpur · May–Nov 2026',
+  body:`<p class="lede">I was elected to run the institute's science and technology council: 19 clubs, teams and societies, Techkriti, and the Inter IIT contingent, which climbed from 2nd to 1st out of 23 IITs at Tech Meet 15.0.</p>`+
+  kp([['1st','out of 23 IITs at Inter IIT Tech Meet 15.0; I led IIT Kanpur\'s contingent',1],['₹10 Cr','Makerspace grant for all 19 entities, raised from alumni and sponsors'],['19','clubs, teams and societies'],['₹21.6L','council budget'],['4,000+','students at Takneek \'26, 40+ problems'],['800+','students in 49 summer projects']])+
+  ul(['Owned team formation and ₹30L+ in funding for the Inter IIT contingent.','Raised over ₹6L for clubs and teams to compete nationally and internationally.','Created the Forum for Biomedical Innovation to bring engineering into medical device work.','Wrote the PG Mentorship Program, which places postgraduates as advisors to teams.'])+
   `<h3 class="mini">Also on the shelf</h3><div class="pills"><span>KVPY 2022, AIR 48</span><span>NTSE 2021 scholar</span><span>Top 1%, NSEP &amp; NSEA</span><span>AP Scholar with Honor, 5/5 in four exams</span><span>2nd All India, Technothlon</span><span>CodeChef 5★, peak 2002</span><span>Gold, SASMO &amp; VANDA</span><span>Boxing gold, Sakal Schoolympics</span><span>Taught maths via TFI</span></div>`,
   cam:[[-2.6,2.0,-2.4],[-2.8,1.7,-5.9]]},
  {id:'builds',dock:'Builds',tip:'Laptop',tsub:'Things I have built',title:'Builds',sub:'Projects and code on GitHub',
