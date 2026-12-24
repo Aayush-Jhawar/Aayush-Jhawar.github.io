@@ -304,7 +304,8 @@ if(location.hash)openCase(location.hash.slice(1),true);
 const css=getComputedStyle(document.documentElement),C=n=>css.getPropertyValue(n).trim();
 const trunk=document.getElementById('trunk'),aimEl=document.getElementById('aim'),say=document.getElementById('say'),traces=document.getElementById('traces'),markBtn=document.getElementById('mark'),snd=document.getElementById('sound');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let hole,knot,taps=[],aim=50,marking=false,done=false,ac=null;
+let hole,knot,taps=[],aim=50,marking=false,done=false,ac=null,sent=false;
+const ev=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title,event:true})}catch(e){}};
 const vertical=()=>trunk.clientHeight>=trunk.clientWidth;
 function reset(){hole=14+Math.random()*72;do{knot=10+Math.random()*80}while(Math.abs(knot-hole)<26);taps=[];done=false;marking=false;
  trunk.querySelectorAll('.mk,.guess,.hole,.knot,.ring').forEach(e=>e.remove());traces.innerHTML='';say.className='say';say.textContent='5 taps left.';markBtn.disabled=true;markBtn.textContent='Mark the borer'}
@@ -315,7 +316,7 @@ function drawTrace(cv,r){const x=cv.getContext('2d'),w=cv.width=cv.clientWidth*2
  if(reduce){x.beginPath();pts.forEach((y,i)=>i?x.lineTo(i,y):x.moveTo(i,y));x.stroke();return}
  let n=0;const step=()=>{n=Math.min(w,n+w/14);x.clearRect(0,0,w,hh);x.beginPath();for(let i=0;i<n;i++)i?x.lineTo(i,pts[i]):x.moveTo(i,pts[i]);x.stroke();if(n<w)requestAnimationFrame(step)};step()}
 function knock(r){if(!snd.checked)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.setValueAtTime(r.f/3.2,t);g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.11*r.decay);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.35*r.decay)}catch(e){}}
-function tap(h){if(done)return;if(marking){guess(h);return}if(taps.length>=5)return;const r=resp(h);taps.push(h);
+function tap(h){if(done)return;if(marking){guess(h);return}if(taps.length>=5)return;const r=resp(h);taps.push(h);if(!sent){sent=true;ev('tree-tap','Tapped the tree')}
  const ring=document.createElement('div');ring.className='ring';if(vertical())ring.style.top=h+'%';else{ring.style.left=h+'%';ring.style.top='50%'}trunk.appendChild(ring);setTimeout(()=>ring.remove(),600);
  const m=document.createElement('div');m.className='mk';m.innerHTML='<span>'+taps.length+'</span>';line(m,h,2);trunk.appendChild(m);
  const row=document.createElement('div');row.className='trace';row.innerHTML='<b>Tap '+taps.length+'</b><canvas aria-hidden="true"></canvas><span>'+r.f+' Hz, ring '+(r.decay>2.2?'long':r.decay>1.3?'medium':'short')+'</span>';traces.prepend(row);drawTrace(row.querySelector('canvas'),r);knock(r);
@@ -324,6 +325,7 @@ function guess(h){done=true;const g=document.createElement('div');g.className='g
  const ho=document.createElement('div');ho.className='hole';const kn=document.createElement('div');kn.className='knot';
  if(vertical()){ho.style.top='calc('+hole+'% - 15px)';kn.style.top='calc('+knot+'% - 10px)'}else{ho.style.cssText='left:calc('+hole+'% - 15px);top:calc(50% - 24px);width:30px;height:48px';kn.style.cssText='left:calc('+knot+'% - 10px);top:calc(50% - 18px);width:20px;height:36px'}
  trunk.append(ho,kn);const d=Math.abs(h-hole),nearKnot=Math.abs(h-knot)<7;
+ ev(d<7?'tree-found':'tree-missed',d<7?'Found the borer':'Missed the borer');
  if(d<7){say.className='say win';say.textContent='Found it in '+taps.length+' tap'+(taps.length>1?'s':'')+'. The tree lives.'}
  else{say.className='say lose';say.textContent=nearKnot?'That was the knot. The borer keeps eating.':'Missed. The borer keeps eating.'}
  markBtn.disabled=true;markBtn.textContent='Marked'}
@@ -341,5 +343,6 @@ document.getElementById('again').addEventListener('click',reset);
 reset();
 })();
 </script>
+<script data-goatcounter="https://aayush09.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
